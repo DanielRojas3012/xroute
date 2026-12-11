@@ -1,0 +1,6 @@
+{
+  "optimo_exacto_m": 15354.8,
+  "tiempo_fuerza_bruta_s": 0.05,
+  "SA_veces_optimo_de_10": 10,
+  "GA_veces_optimo_de_5": 3
+}

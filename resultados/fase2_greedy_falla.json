@@ -1,0 +1,11 @@
+{
+  "origen": 6102797474,
+  "destino": 386243792,
+  "greedy_m": 2391.1,
+  "astar_m": 937.6,
+  "exceso_%": 155.0,
+  "greedy_expandidos": 62,
+  "astar_expandidos": 47,
+  "pct_pares_greedy_no_optimo": 93.7,
+  "exceso_promedio_%": 20.18
+}

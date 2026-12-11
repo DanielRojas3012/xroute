@@ -1,0 +1,4 @@
+algoritmo,corridas,mejor_m,promedio_m,peor_m,desv_est_m,mejora_vs_aleatoria_%,tiempo_prom_s,soluciones_finales_distintas
+HC,30,20850.8,21148.3,23770.8,631.7,51.83,0.003,7
+SA,30,20850.8,20865.6,20946.1,32.5,52.47,0.116,3
+GA,10,20850.8,22178.1,24683.3,1476.9,49.49,0.749,8

@@ -1,0 +1,4 @@
+heuristica,comparaciones,violaciones,pct_violaciones,max_h_entre_real,max_exceso_m
+h1_euclidiana,12445,9,0.07231820008035356,1.001,0.66
+h2_haversine,12445,0,0.0,1.0,0.0
+h3_giros,12445,41,0.32944957814383286,1.1033,15.0

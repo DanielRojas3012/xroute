@@ -1,0 +1,9 @@
+{
+  "hc_corridas": 200,
+  "optimos_locales_distintos": 19,
+  "mejor": 20850.8,
+  "peor": 25360.6,
+  "promedio": 21252.9,
+  "pct_llegan_al_mejor": 25.5,
+  "sa_mejor": 20850.8
+}

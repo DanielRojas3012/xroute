@@ -1,0 +1,12 @@
+{
+  "nodos": 2535,
+  "arcos": 5460,
+  "alcanzables_desde_deposito": 2463,
+  "pct_alcanzable": 97.16,
+  "componente_fuerte_principal": 2427,
+  "componentes_fuertes": 68,
+  "entregas": 8,
+  "entregas_alcanzables": 8,
+  "entregas_no_alcanzables": 0,
+  "lista_no_alcanzables": []
+}

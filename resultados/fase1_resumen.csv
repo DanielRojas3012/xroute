@@ -1,0 +1,4 @@
+algoritmo,expandidos,metros,arcos,tiempo_ms,max_frontera
+BFS,1066.5,2634.0,21.7,0.8,107.8
+DFS,1236.2,43986.0,417.0,1.1,389.2
+UCS,1039.2,2207.9,23.7,7.0,91.2

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_280052009d65b46dc9129af55d2ae0ad {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_280052009d65b46dc9129af55d2ae0ad" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_280052009d65b46dc9129af55d2ae0ad = L.map(
+                "map_280052009d65b46dc9129af55d2ae0ad",
+                {
+                    center: [19.4478384, -99.1366977],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c1945788577f115e56ad827a4f39a1d4 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c1945788577f115e56ad827a4f39a1d4.addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            var poly_line_3c7ed2b263b0928a83a4418af9c49d5c = L.polyline(
+                [[19.4478384, -99.1366977], [19.4490147, -99.1365689], [19.4482631, -99.1353612], [19.447961, -99.1353143], [19.4478596, -99.1352589], [19.4476945, -99.1350941], [19.4476483, -99.1350146], [19.4475743, -99.1347906], [19.4462413, -99.1349561], [19.4451353, -99.1350896], [19.4443463, -99.1351722], [19.4436596, -99.1352341], [19.4435224, -99.133946], [19.4434551, -99.1332637], [19.4434077, -99.1327335], [19.4432324, -99.1307829], [19.4423095, -99.1308702], [19.4414005, -99.1309974], [19.4407787, -99.131084], [19.4400686, -99.1311569], [19.4391886, -99.1312817], [19.4383018, -99.1313788], [19.4373929, -99.1314876], [19.4371066, -99.1293865], [19.4368275, -99.1273349], [19.4367243, -99.1265236], [19.4358947, -99.1266298], [19.4350533, -99.1267375], [19.4342156, -99.1268447]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_3c7ed2b263b0928a83a4418af9c49d5c.bindTooltip(
+                `<div>
+                     Instancia 1 - A* h2: 2762 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b21bcd88231651c99eb81916da376d51 = L.polyline(
+                [[19.4478384, -99.1366977], [19.4472137, -99.1367514], [19.4465837, -99.1367883], [19.4464621, -99.1369153], [19.4457526, -99.1377], [19.4453263, -99.1381757], [19.4440844, -99.1398698], [19.444065, -99.1397195], [19.4439816, -99.1390079], [19.4439611, -99.1387686], [19.4438815, -99.1378729], [19.4438082, -99.1369793], [19.4436596, -99.1352341], [19.4435224, -99.133946], [19.4434551, -99.1332637], [19.4434077, -99.1327335], [19.4432324, -99.1307829], [19.4423095, -99.1308702], [19.4414005, -99.1309974], [19.4407787, -99.131084], [19.4406973, -99.1288701], [19.4402103, -99.1289211], [19.4390332, -99.1291112], [19.4380864, -99.1292506], [19.4371066, -99.1293865], [19.4368275, -99.1273349], [19.4367243, -99.1265236], [19.4358947, -99.1266298], [19.4350533, -99.1267375], [19.4342156, -99.1268447]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_b21bcd88231651c99eb81916da376d51.bindTooltip(
+                `<div>
+                     Instancia 1 - Greedy: 3023 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e1af1e2719ad3aded9db48768e71a00c = L.polyline(
+                [[19.4478384, -99.1366977], [19.4472137, -99.1367514], [19.4465837, -99.1367883], [19.4464621, -99.1369153], [19.4457526, -99.1377], [19.4453263, -99.1381757], [19.4440844, -99.1398698], [19.444065, -99.1397195], [19.4410438, -99.1427559], [19.4401682, -99.1437384], [19.4374751, -99.1466816], [19.4373741, -99.1468355], [19.4372746, -99.1469843], [19.43706, -99.1470353], [19.4368837, -99.1470672], [19.4372819, -99.1464923], [19.4374116, -99.1463438], [19.4375908, -99.1461375]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_e1af1e2719ad3aded9db48768e71a00c.bindTooltip(
+                `<div>
+                     Instancia 2 - A* h2: 1837 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3266f4c9a29673bc8b1ee63b2c1d7d02 = L.polyline(
+                [[19.4478384, -99.1366977], [19.4472137, -99.1367514], [19.4465837, -99.1367883], [19.4464621, -99.1369153], [19.4457526, -99.1377], [19.4453263, -99.1381757], [19.4440844, -99.1398698], [19.4431235, -99.1406329], [19.4424818, -99.1413087], [19.4421844, -99.141624], [19.4410809, -99.1428742], [19.4411497, -99.1430721], [19.4411245, -99.1434198], [19.44076, -99.1438155], [19.4402576, -99.1438075], [19.4393255, -99.1447565], [19.4384785, -99.1456915], [19.4374976, -99.1468075], [19.4374008, -99.1469644], [19.4372746, -99.1469843], [19.43706, -99.1470353], [19.4368837, -99.1470672], [19.4372819, -99.1464923], [19.4374116, -99.1463438], [19.4375908, -99.1461375]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_3266f4c9a29673bc8b1ee63b2c1d7d02.bindTooltip(
+                `<div>
+                     Instancia 2 - Greedy: 1855 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_121b03c3ca476c84e781d6746681dcb6 = L.polyline(
+                [[19.4478384, -99.1366977], [19.4481467, -99.1375901], [19.4484834, -99.1386271], [19.4488217, -99.1385723], [19.4498659, -99.1384063], [19.4499814, -99.1383871], [19.4506531, -99.1383754], [19.4547603, -99.138326], [19.4549014, -99.1383002], [19.4556032, -99.1381395], [19.4562626, -99.1379503], [19.4566156, -99.137849], [19.4573389, -99.1378078], [19.4578105, -99.1377848], [19.4582677, -99.1377625], [19.4587437, -99.1377393], [19.4591965, -99.1377185], [19.4596838, -99.1376951], [19.4602022, -99.1376684], [19.4608773, -99.1376412], [19.4615594, -99.1376199], [19.4622636, -99.137601], [19.4629558, -99.1375693], [19.4636323, -99.1375417], [19.4643192, -99.1375119], [19.4649511, -99.1374875], [19.4652733, -99.1374732], [19.4657938, -99.1374565], [19.465844, -99.1385733], [19.4658985, -99.1397896], [19.4659123, -99.1403566]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_121b03c3ca476c84e781d6746681dcb6.bindTooltip(
+                `<div>
+                     Instancia 3 - A* h2: 2453 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3487dfc380713bddd641ca4591c3b20d = L.polyline(
+                [[19.4478384, -99.1366977], [19.4481467, -99.1375901], [19.4484834, -99.1386271], [19.4488217, -99.1385723], [19.4498659, -99.1384063], [19.4499814, -99.1383871], [19.4511875, -99.1412778], [19.4518501, -99.1436146], [19.4520707, -99.1443506], [19.4523301, -99.1451837], [19.4524221, -99.1454792], [19.4524915, -99.145697], [19.4562292, -99.1448354], [19.4563932, -99.144826], [19.4577062, -99.1445166], [19.4582259, -99.1443984], [19.4587145, -99.1442841], [19.4596279, -99.144071], [19.4604863, -99.1438767], [19.4614007, -99.1440688], [19.4620935, -99.1434879], [19.4624859, -99.1431588], [19.4629226, -99.1427926], [19.4630364, -99.1426972], [19.4635131, -99.1423061], [19.4638095, -99.1420095], [19.4649867, -99.1408219], [19.4651252, -99.1402474], [19.4651331, -99.1397733], [19.4650158, -99.1391499], [19.4649994, -99.1386024], [19.4649742, -99.1380103], [19.4649652, -99.1378075], [19.4652854, -99.1377911], [19.4652928, -99.1379851], [19.4653164, -99.1386031], [19.4653631, -99.1398253], [19.4658985, -99.1397896], [19.4659123, -99.1403566]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_3487dfc380713bddd641ca4591c3b20d.bindTooltip(
+                `<div>
+                     Instancia 3 - Greedy: 3438 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ce4e48116fcb36e27da79d8234479802 = L.polyline(
+                [[19.4642188, -99.1349686], [19.4634892, -99.1350022], [19.4635672, -99.1362273], [19.4636323, -99.1375417], [19.4643192, -99.1375119], [19.4649511, -99.1374875], [19.4652733, -99.1374732], [19.4652854, -99.1377911], [19.4652928, -99.1379851], [19.4653164, -99.1386031], [19.4653631, -99.1398253], [19.46534, -99.140352], [19.4657388, -99.1421615], [19.4656101, -99.1424228], [19.4660245, -99.1430149], [19.4671746, -99.1434663], [19.4671833, -99.1435375], [19.4671924, -99.1435964], [19.4672093, -99.1437057], [19.4664668, -99.1434478]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_ce4e48116fcb36e27da79d8234479802.bindTooltip(
+                `<div>
+                     Instancia 4 - A* h2: 1416 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e3611012ec6d1d2c9499f99cc1163021 = L.polyline(
+                [[19.4642188, -99.1349686], [19.4634892, -99.1350022], [19.4635672, -99.1362273], [19.4636323, -99.1375417], [19.4636725, -99.1386719], [19.4637231, -99.1398989], [19.4644173, -99.1398716], [19.4650305, -99.1398366], [19.4650158, -99.1391499], [19.4649994, -99.1386024], [19.4649742, -99.1380103], [19.4649652, -99.1378075], [19.4652854, -99.1377911], [19.4652928, -99.1379851], [19.4653164, -99.1386031], [19.4653631, -99.1398253], [19.46534, -99.140352], [19.4657388, -99.1421615], [19.4656101, -99.1424228], [19.4660245, -99.1430149], [19.4671746, -99.1434663], [19.4671833, -99.1435375], [19.4671924, -99.1435964], [19.4672093, -99.1437057], [19.4664668, -99.1434478]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_e3611012ec6d1d2c9499f99cc1163021.bindTooltip(
+                `<div>
+                     Instancia 4 - Greedy: 1842 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_64d4643888b7e67cce426e8822b48a3f = L.polyline(
+                [[19.4602307, -99.1343594], [19.4605515, -99.134285], [19.4607673, -99.1351096], [19.4608243, -99.136338], [19.4608773, -99.1376412], [19.4615594, -99.1376199], [19.4622636, -99.137601], [19.4629558, -99.1375693], [19.4636323, -99.1375417], [19.4643192, -99.1375119], [19.4649511, -99.1374875]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_64d4643888b7e67cce426e8822b48a3f.bindTooltip(
+                `<div>
+                     Instancia 5 - A* h2: 845 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c6486df4ecc729095726d2ddd611d225 = L.polyline(
+                [[19.4602307, -99.1343594], [19.4605515, -99.134285], [19.4607673, -99.1351096], [19.461438, -99.1349603], [19.4615253, -99.1363198], [19.4615594, -99.1376199], [19.4622636, -99.137601], [19.4629558, -99.1375693], [19.4636323, -99.1375417], [19.4643192, -99.1375119], [19.4649511, -99.1374875]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_c6486df4ecc729095726d2ddd611d225.bindTooltip(
+                `<div>
+                     Instancia 5 - Greedy: 859 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9b6f012179d25411641e2d604fba9d1f = L.polyline(
+                [[19.4407748, -99.1216395], [19.4413893, -99.1215916], [19.441451, -99.1219951], [19.4415574, -99.123174], [19.4417278, -99.124895], [19.4418253, -99.125769], [19.4419771, -99.1274637], [19.4421128, -99.1287994], [19.4423095, -99.1308702], [19.4424662, -99.1328603], [19.4425133, -99.134073], [19.4425756, -99.1353071], [19.442602, -99.1360327], [19.4426535, -99.1370621], [19.4427363, -99.1387069], [19.4427675, -99.1394504], [19.4429905, -99.1393516], [19.4429448, -99.1396891], [19.4420593, -99.1398271], [19.4409365, -99.140475], [19.4407091, -99.1418708], [19.440866, -99.142502], [19.4408998, -99.1426089], [19.4410438, -99.1427559], [19.4401682, -99.1437384], [19.4374751, -99.1466816], [19.4374976, -99.1468075], [19.4374008, -99.1469644], [19.4369352, -99.1476609], [19.4358726, -99.1495007], [19.4357802, -99.1497112], [19.4356254, -99.150491], [19.4356433, -99.1508703], [19.435659, -99.1509794], [19.4357401, -99.1515447], [19.4358052, -99.151998], [19.4358823, -99.1525347], [19.4359513, -99.1530138], [19.4365046, -99.1531208]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_9b6f012179d25411641e2d604fba9d1f.bindTooltip(
+                `<div>
+                     Instancia 6 - A* h2: 3935 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6fecf06de0bee4b750e7db5a969e4b37 = L.polyline(
+                [[19.4407748, -99.1216395], [19.4408501, -99.1232566], [19.4409205, -99.1249902], [19.4409564, -99.1258168], [19.4418253, -99.125769], [19.4419771, -99.1274637], [19.4421128, -99.1287994], [19.4423095, -99.1308702], [19.4424662, -99.1328603], [19.4425133, -99.134073], [19.4425756, -99.1353071], [19.442602, -99.1360327], [19.4426535, -99.1370621], [19.4427363, -99.1387069], [19.4427675, -99.1394504], [19.4429905, -99.1393516], [19.4429448, -99.1396891], [19.4420593, -99.1398271], [19.4409365, -99.140475], [19.4407091, -99.1418708], [19.440866, -99.142502], [19.4408998, -99.1426089], [19.4410438, -99.1427559], [19.4401682, -99.1437384], [19.4374751, -99.1466816], [19.4373741, -99.1468355], [19.4372746, -99.1469843], [19.4357988, -99.149422], [19.4356266, -99.1497461], [19.4337601, -99.1534485], [19.4338503, -99.1535072], [19.4354525, -99.1532461], [19.4355149, -99.1531752], [19.4359513, -99.1530138], [19.4365046, -99.1531208]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_280052009d65b46dc9129af55d2ae0ad);
+        
+    
+            poly_line_6fecf06de0bee4b750e7db5a969e4b37.bindTooltip(
+                `<div>
+                     Instancia 6 - Greedy: 4313 m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

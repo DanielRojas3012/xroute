@@ -1,0 +1,13 @@
+{
+  "N": 15,
+  "espacio_N!": 1307674368000,
+  "T0": 6662.38,
+  "alfa": 0.995,
+  "T_min": 6.6624,
+  "iteraciones_SA": 20685,
+  "aceptados_peores_SA": 2286,
+  "evaluaciones_GA": 40100,
+  "tiempo_matriz_s": 0.57,
+  "aleatoria_prom_m": 43904.3,
+  "aleatoria_mejor_de_1000_m": 30603.8
+}

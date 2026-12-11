@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_acb95189dd916a81c4b85caecf32514c {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    <div style='position:fixed;bottom:20px;left:20px;z-index:999;background:white;padding:8px;border:1px solid #999;font-size:13px'><div><span style='color:orange'>&#9632;</span> BFS</div><div><span style='color:purple'>&#9632;</span> DFS</div><div><span style='color:blue'>&#9632;</span> UCS</div></div>
+    
+            <div class="folium-map" id="map_acb95189dd916a81c4b85caecf32514c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_acb95189dd916a81c4b85caecf32514c = L.map(
+                "map_acb95189dd916a81c4b85caecf32514c",
+                {
+                    center: [19.4478384, -99.1366977],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 15,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c9695d36cf92863124d22dbdfb08d853 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c9695d36cf92863124d22dbdfb08d853.addTo(map_acb95189dd916a81c4b85caecf32514c);
+        
+    
+            var poly_line_b3f2b8a41ed758bdbdeca55c765ed8fe = L.polyline(
+                [[19.4478384, -99.1366977], [19.4490147, -99.1365689], [19.4482631, -99.1353612], [19.447961, -99.1353143], [19.4478596, -99.1352589], [19.444065, -99.1397195], [19.4439816, -99.1390079], [19.4439611, -99.1387686], [19.4438815, -99.1378729], [19.4431927, -99.1379469], [19.4431586, -99.137027], [19.4426535, -99.1370621], [19.4420528, -99.1371234], [19.4407714, -99.1372515], [19.4395903, -99.1374243], [19.4382624, -99.1376233], [19.4374223, -99.1377479], [19.4365585, -99.1378821], [19.4362601, -99.1358191], [19.4361328, -99.1348193], [19.4359888, -99.1337919], [19.4357185, -99.1317225], [19.4354374, -99.1296111], [19.4351605, -99.1275777], [19.4350533, -99.1267375], [19.4342156, -99.1268447]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(map_acb95189dd916a81c4b85caecf32514c);
+        
+    
+            poly_line_b3f2b8a41ed758bdbdeca55c765ed8fe.bindTooltip(
+                `<div>
+                     BFS: 3351 m, 25 arcos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c308b7efc3e8541f948a78082e2c365f = L.polyline(
+                [[19.4478384, -99.1366977], [19.4490147, -99.1365689], [19.4482631, -99.1353612], [19.447961, -99.1353143], [19.4478596, -99.1352589], [19.444065, -99.1397195], [19.4410438, -99.1427559], [19.4401682, -99.1437384], [19.4400164, -99.1435684], [19.4408998, -99.1426089], [19.4439816, -99.1390079], [19.4476945, -99.1350941], [19.4486609, -99.1342316], [19.448779, -99.1344218], [19.4486291, -99.1351871], [19.4499814, -99.1383871], [19.4511875, -99.1412778], [19.4518501, -99.1436146], [19.4520707, -99.1443506], [19.4523301, -99.1451837], [19.4524221, -99.1454792], [19.4523305, -99.1455324], [19.4519841, -99.1443666], [19.4518753, -99.1440167], [19.4517604, -99.1436328], [19.4510993, -99.1412924], [19.4502318, -99.1392072], [19.4499906, -99.1392453], [19.4504958, -99.1413984], [19.4495302, -99.1415937], [19.4489788, -99.1407503], [19.4489197, -99.1394416], [19.4488967, -99.13911], [19.4479491, -99.1393014], [19.4482115, -99.1402703], [19.4483668, -99.1408581], [19.4485527, -99.1417766], [19.4476794, -99.1419693], [19.4473097, -99.1420511], [19.4470572, -99.1420956], [19.4462867, -99.1422392], [19.4453181, -99.1424136], [19.4445234, -99.1425361], [19.4435165, -99.1427029], [19.442573, -99.1428421], [19.4411497, -99.1430721], [19.4411245, -99.1434198], [19.44076, -99.1438155], [19.4402576, -99.1438075], [19.4393255, -99.1447565], [19.4384785, -99.1456915], [19.4374976, -99.1468075], [19.437572, -99.1471552], [19.4376617, -99.1476128], [19.4386669, -99.1473909], [19.4387902, -99.1473617], [19.4386968, -99.1465304], [19.4389244, -99.1464793], [19.4396, -99.1463296], [19.4412813, -99.1459578], [19.4410392, -99.1444994], [19.4414797, -99.1443855], [19.4427877, -99.1441255], [19.4437166, -99.1439291], [19.4447173, -99.1437244], [19.4455172, -99.1435608], [19.4457501, -99.144971], [19.4466993, -99.1447673], [19.4464749, -99.1433635], [19.4475317, -99.1431457], [19.4476679, -99.1445413], [19.4481404, -99.1444261], [19.4486232, -99.144318], [19.449556, -99.1441167], [19.4496931, -99.144902], [19.4499245, -99.1462687], [19.4508297, -99.1460634], [19.451348, -99.1459412], [19.4516748, -99.1458726], [19.4523845, -99.1457221], [19.4524915, -99.145697], [19.4562292, -99.1448354], [19.4563932, -99.144826], [19.4577062, -99.1445166], [19.4582259, -99.1443984], [19.4587145, -99.1442841], [19.4587123, -99.1437242], [19.4586164, -99.1428612], [19.4594308, -99.1426688], [19.4602939, -99.1424487], [19.4612106, -99.1422189], [19.4616653, -99.1421089], [19.4613948, -99.1409075], [19.4609235, -99.1406509], [19.4609906, -99.1412437], [19.4601538, -99.1414343], [19.4592883, -99.1416331], [19.458488, -99.1418104], [19.4584354, -99.1413608], [19.4582329, -99.1396853], [19.4580798, -99.1391435], [19.4574877, -99.1386522], [19.4573389, -99.1378078], [19.4578105, -99.1377848], [19.4582677, -99.1377625], [19.4584644, -99.1389067], [19.4585123, -99.1392146], [19.4589321, -99.1394484], [19.4595171, -99.1397689], [19.4593765, -99.1388594], [19.4591965, -99.1377185], [19.4590406, -99.1365926], [19.4586954, -99.1356935], [19.4591318, -99.135525], [19.4596351, -99.135353], [19.4600685, -99.1352494], [19.4607673, -99.1351096], [19.461438, -99.1349603], [19.4615253, -99.1363198], [19.4615594, -99.1376199], [19.4622636, -99.137601], [19.4622061, -99.1362847], [19.4621536, -99.1350508], [19.4621435, -99.1348159], [19.4623714, -99.1347661], [19.4633351, -99.1345637], [19.4634892, -99.1350022], [19.4635672, -99.1362273], [19.4636323, -99.1375417], [19.4643192, -99.1375119], [19.4649511, -99.1374875], [19.4649379, -99.1371646], [19.4648967, -99.1361593], [19.4648468, -99.1349419], [19.4648189, -99.1342602], [19.4647983, -99.1337576], [19.4647005, -99.1333329], [19.4642336, -99.1324771], [19.4628748, -99.1327865], [19.4626499, -99.1319374], [19.4624929, -99.1313263], [19.4623503, -99.1307585], [19.4620286, -99.1297036], [19.4624639, -99.1295415], [19.461392, -99.1276642], [19.4613568, -99.127572], [19.4610059, -99.1265542], [19.4609522, -99.1263935], [19.4612897, -99.1262617], [19.461345, -99.1264269], [19.4616918, -99.1273902], [19.46396, -99.1265221], [19.4645475, -99.1262479], [19.4639738, -99.125424], [19.4659307, -99.1246605], [19.4662939, -99.125643], [19.4663084, -99.1256821], [19.4646076, -99.1263347], [19.4617095, -99.127434], [19.4617457, -99.1275233], [19.4619911, -99.1280255], [19.4622035, -99.1283914], [19.4624251, -99.1287732], [19.4626296, -99.1291255], [19.4638668, -99.1287035], [19.4639923, -99.1291036], [19.46549, -99.1296802], [19.4663804, -99.1293751], [19.4673559, -99.1290337], [19.4676862, -99.1300645], [19.4667028, -99.1304099], [19.4657922, -99.1307236], [19.4657307, -99.1307442], [19.4656312, -99.130777], [19.4646209, -99.1311326], [19.4642959, -99.1300903], [19.4634559, -99.1305034], [19.4636829, -99.1308885], [19.4639565, -99.1313526], [19.464448, -99.1321698], [19.4645311, -99.1323098], [19.4648057, -99.1327758], [19.4649009, -99.1329592], [19.4649869, -99.1331833], [19.4651273, -99.1338634], [19.4650591, -99.1346547], [19.46534, -99.140352], [19.4657388, -99.1421615], [19.4656101, -99.1424228], [19.4644837, -99.1453418], [19.4643395, -99.1458221], [19.4641907, -99.1463175], [19.4640408, -99.1468169], [19.46398, -99.1470194], [19.4639574, -99.1472903], [19.46382, -99.1477418], [19.4637044, -99.148123], [19.4635545, -99.1487154], [19.4635329, -99.1488056], [19.4632183, -99.1500379], [19.4635431, -99.1499816], [19.4640133, -99.1498968], [19.4644825, -99.149816], [19.4649481, -99.1497363], [19.4648306, -99.1490341], [19.4648081, -99.1488753], [19.4653521, -99.1492537], [19.4658323, -99.1495847], [19.4656567, -99.1496154], [19.4654118, -99.1496579], [19.4655268, -99.1503976], [19.4650568, -99.1504762], [19.4645846, -99.1505509], [19.4641316, -99.150605], [19.4636537, -99.1507135], [19.4631411, -99.1507883], [19.4632316, -99.1516628], [19.4633126, -99.1523215], [19.463374, -99.1528204], [19.4630459, -99.1528359], [19.4629877, -99.1523937], [19.4627732, -99.1507916], [19.4627727, -99.1503571], [19.4625394, -99.1490096], [19.4624143, -99.148186], [19.4612844, -99.1479656], [19.461518, -99.1491812], [19.4618859, -99.1510186], [19.4611476, -99.1511996], [19.4604257, -99.1513805], [19.459698, -99.1515613], [19.459909, -99.1529932], [19.4607201, -99.1528341], [19.4609643, -99.1540455], [19.4605918, -99.1541126], [19.4596374, -99.1543406], [19.461175, -99.1554917], [19.4619412, -99.1552561], [19.462178, -99.1552598], [19.4634168, -99.1550408], [19.4633279, -99.1545659], [19.4632432, -99.1541138], [19.4635668, -99.1540581], [19.4636504, -99.1545113], [19.4637365, -99.1549775], [19.4639504, -99.1560425], [19.4641659, -99.1570792], [19.4666602, -99.1569296], [19.4663815, -99.1555643], [19.4661697, -99.1545297], [19.4659521, -99.1531308], [19.4657401, -99.1518339], [19.4652818, -99.1519186], [19.464352, -99.1521117], [19.4642621, -99.1514909], [19.4647255, -99.1514113], [19.4651829, -99.1513329], [19.4656438, -99.1512521], [19.4661285, -99.1511804], [19.4659852, -99.1503147], [19.4659118, -99.1497932], [19.4658882, -99.1496252], [19.4658814, -99.1495765], [19.4656738, -99.1482527], [19.4656615, -99.1477621], [19.465658, -99.1472991], [19.4656593, -99.1468356], [19.4656465, -99.146322], [19.4656346, -99.1458305], [19.4665804, -99.1458401], [19.4674513, -99.1458726], [19.4672093, -99.1437057], [19.4671924, -99.1435964], [19.4670982, -99.1435236], [19.4639829, -99.1435597], [19.4622848, -99.1447502], [19.46135, -99.1441042], [19.4604936, -99.1439282], [19.4591385, -99.1442386], [19.4587165, -99.1443262], [19.4582333, -99.1444337], [19.4577135, -99.1445508], [19.4563999, -99.1448536], [19.4562428, -99.1448878], [19.4548375, -99.1452131], [19.4525038, -99.1457479], [19.4523983, -99.1457695], [19.4510444, -99.1460827], [19.4508406, -99.1461289], [19.449936, -99.1463312], [19.4489848, -99.1465458], [19.4480215, -99.1467631], [19.447071, -99.1469771], [19.4466905, -99.1470617], [19.445325, -99.1473716], [19.4443421, -99.1475921], [19.4434041, -99.1478098], [19.4425536, -99.1480035], [19.4416483, -99.1482075], [19.4412628, -99.1483277], [19.4399495, -99.1487499], [19.4379445, -99.1490484], [19.4379567, -99.1491105], [19.438269, -99.1504946], [19.4386373, -99.1521639], [19.4388971, -99.153235], [19.4408415, -99.1524943], [19.440563, -99.1515534], [19.4397978, -99.1518118], [19.4394043, -99.1502744], [19.4402278, -99.1500823], [19.4418919, -99.149688], [19.4428692, -99.1494365], [19.4431446, -99.1507262], [19.4423112, -99.1509919], [19.4423596, -99.1512512], [19.4425474, -99.1523512], [19.4441823, -99.1522126], [19.4442114, -99.1523949], [19.4444742, -99.1538758], [19.4463107, -99.153158], [19.4562017, -99.1499608], [19.4571435, -99.1486187], [19.4575997, -99.1479902], [19.4583036, -99.1472285], [19.4587171, -99.1469508], [19.4587424, -99.1467252], [19.4588876, -99.1468381], [19.4627904, -99.1436243], [19.4630364, -99.1426972], [19.4635131, -99.1423061], [19.4638095, -99.1420095], [19.4649867, -99.1408219], [19.4651252, -99.1402474], [19.4651331, -99.1397733], [19.4649442, -99.1345918], [19.4630363, -99.130269], [19.4605254, -99.1247967], [19.4603049, -99.1240974], [19.4583419, -99.1183424], [19.4581508, -99.1177526], [19.4568724, -99.1182657], [19.4564143, -99.1184415], [19.4566578, -99.1192058], [19.456688, -99.1193122], [19.4558547, -99.1196272], [19.4555976, -99.1187577], [19.4554597, -99.1183333], [19.4553363, -99.1179156], [19.4552071, -99.1174897], [19.4550901, -99.1170722], [19.4549629, -99.1166478], [19.4548369, -99.1162088], [19.4542517, -99.1164404], [19.4543918, -99.1168814], [19.4545142, -99.1173022], [19.4546439, -99.1177207], [19.4547719, -99.1181445], [19.4550219, -99.1190059], [19.4552814, -99.1198757], [19.4555444, -99.1207325], [19.4558005, -99.1215652], [19.4563769, -99.121367], [19.4561111, -99.1205066], [19.4570486, -99.1201289], [19.4573117, -99.1209831], [19.4577861, -99.1208072], [19.4580479, -99.1216786], [19.4583044, -99.1225613], [19.4569044, -99.12312], [19.4566325, -99.1222533], [19.4560782, -99.1224644], [19.4563512, -99.1233455], [19.4564227, -99.1237031], [19.4566816, -99.1244501], [19.4568608, -99.1250762], [19.4568798, -99.1251538], [19.4571199, -99.1259448], [19.4573853, -99.1268085], [19.4576398, -99.1276873], [19.4582121, -99.1274702], [19.4590749, -99.1271326], [19.4590843, -99.1273023], [19.4593728, -99.128269], [19.4573345, -99.1290695], [19.4570136, -99.1281315], [19.4569736, -99.1279631], [19.4569545, -99.1278601], [19.455702, -99.1281596], [19.4549963, -99.1283421], [19.4543137, -99.1285332], [19.4541145, -99.1276645], [19.4548061, -99.1274832], [19.4554976, -99.1273046], [19.4567649, -99.1269775], [19.4565664, -99.1261073], [19.455293, -99.126436], [19.4546059, -99.1266238], [19.4539588, -99.127051], [19.4538989, -99.1267953], [19.4533925, -99.1269099], [19.4530296, -99.1269761], [19.452736, -99.1275542], [19.4526709, -99.1278714], [19.4526928, -99.127969], [19.4529721, -99.1296012], [19.4521615, -99.1297177], [19.4519539, -99.1297388], [19.4510096, -99.1298612], [19.450089, -99.1299721], [19.4491357, -99.1300889], [19.4481768, -99.1302079], [19.4471834, -99.1303337], [19.4470095, -99.1291307], [19.4478561, -99.1289664], [19.4487905, -99.1287676], [19.4496317, -99.1286092], [19.4496904, -99.1280371], [19.4498232, -99.1281026], [19.4499195, -99.128557], [19.4507371, -99.1283813], [19.4519027, -99.1281453], [19.4516851, -99.1267437], [19.4514512, -99.1250257], [19.4514532, -99.1248925], [19.4512669, -99.1243474], [19.4505749, -99.1237316], [19.4509878, -99.1249403], [19.4497367, -99.1250815], [19.4486667, -99.1252625], [19.4476513, -99.1254278], [19.4470171, -99.1254042], [19.4469058, -99.125309], [19.4466926, -99.1240978], [19.4464334, -99.1226427], [19.4462106, -99.1213337], [19.4461943, -99.1212272], [19.4466583, -99.1212297], [19.4470655, -99.121235], [19.4469075, -99.1201458], [19.4465619, -99.1198487], [19.4458414, -99.1191549], [19.4459446, -99.1198189], [19.4451823, -99.1197652], [19.4454304, -99.121218], [19.4454512, -99.1213191], [19.4456818, -99.1227367], [19.4447273, -99.1228593], [19.4445282, -99.1213216], [19.4445135, -99.1212161], [19.4443018, -99.1196877], [19.4441726, -99.1185945], [19.4431948, -99.1184981], [19.4421543, -99.1184147], [19.442088, -99.1177665], [19.4431234, -99.1175964], [19.4439301, -99.1174194], [19.4437695, -99.1172903], [19.4430615, -99.1166227], [19.4427473, -99.1163166], [19.4419601, -99.1162809], [19.442058, -99.1173529], [19.4409754, -99.1172648], [19.4398202, -99.117174], [19.4388873, -99.1171736], [19.4380964, -99.1172332], [19.4368049, -99.1173482], [19.4368572, -99.1178771], [19.4357651, -99.1179652], [19.4358613, -99.118655], [19.4358757, -99.1188319], [19.4359658, -99.1196633], [19.4361361, -99.1211424], [19.4372181, -99.1211397], [19.4370363, -99.1195264], [19.4369453, -99.1186963], [19.4382074, -99.1184948], [19.4390065, -99.1183658], [19.4400215, -99.119337], [19.4398831, -99.118216], [19.4410716, -99.1183414], [19.4411774, -99.1194213], [19.4413177, -99.1207915], [19.4413691, -99.1211844], [19.4413805, -99.1212826], [19.4413893, -99.1215916], [19.442452, -99.1215397], [19.4424375, -99.1212881], [19.4424286, -99.1211965], [19.4423753, -99.1207906], [19.4422613, -99.1195254], [19.4432942, -99.1196003], [19.4434483, -99.1212046], [19.443454, -99.1213005], [19.4435101, -99.1220319], [19.4435626, -99.1229973], [19.444655, -99.1237221], [19.4444117, -99.1241805], [19.4435669, -99.1236499], [19.442866, -99.123211], [19.4426555, -99.1230889], [19.4415574, -99.123174], [19.4417278, -99.124895], [19.4409205, -99.1249902], [19.4409564, -99.1258168], [19.4418253, -99.125769], [19.4419771, -99.1274637], [19.4430659, -99.1273724], [19.4452447, -99.1271867], [19.445176, -99.1266175], [19.4460568, -99.1279377], [19.4458035, -99.1279573], [19.4457122, -99.1279644], [19.4457669, -99.1283665], [19.4448574, -99.1284971], [19.4431254, -99.128745], [19.4421128, -99.1287994], [19.4423095, -99.1308702], [19.4414005, -99.1309974], [19.4407787, -99.131084], [19.4406973, -99.1288701], [19.4402103, -99.1289211], [19.4401983, -99.1276213], [19.4402084, -99.1273456], [19.4393679, -99.1274345], [19.4393398, -99.1271335], [19.4393082, -99.1268077], [19.4388826, -99.1265901], [19.4389017, -99.1269665], [19.4389204, -99.1274948], [19.4390332, -99.1291112], [19.4380864, -99.1292506], [19.4371066, -99.1293865], [19.4362787, -99.1294897], [19.4354374, -99.1296111], [19.4351605, -99.1275777], [19.4360091, -99.1274476], [19.4368275, -99.1273349], [19.4374295, -99.1272305], [19.438006, -99.1285212], [19.4378878, -99.1271406], [19.4377946, -99.1263978], [19.4367243, -99.1265236], [19.4358947, -99.1266298], [19.4350533, -99.1267375], [19.4342156, -99.1268447]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(map_acb95189dd916a81c4b85caecf32514c);
+        
+    
+            poly_line_c308b7efc3e8541f948a78082e2c365f.bindTooltip(
+                `<div>
+                     DFS: 57515 m, 545 arcos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f1b1e7c563cad56dc4705ba392442602 = L.polyline(
+                [[19.4478384, -99.1366977], [19.4490147, -99.1365689], [19.4482631, -99.1353612], [19.447961, -99.1353143], [19.4478596, -99.1352589], [19.4476945, -99.1350941], [19.4476483, -99.1350146], [19.4475743, -99.1347906], [19.4462413, -99.1349561], [19.4451353, -99.1350896], [19.4443463, -99.1351722], [19.4436596, -99.1352341], [19.4435224, -99.133946], [19.4434551, -99.1332637], [19.4434077, -99.1327335], [19.4432324, -99.1307829], [19.4423095, -99.1308702], [19.4414005, -99.1309974], [19.4407787, -99.131084], [19.4400686, -99.1311569], [19.4391886, -99.1312817], [19.4383018, -99.1313788], [19.4373929, -99.1314876], [19.4371066, -99.1293865], [19.4368275, -99.1273349], [19.4367243, -99.1265236], [19.4358947, -99.1266298], [19.4350533, -99.1267375], [19.4342156, -99.1268447]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(map_acb95189dd916a81c4b85caecf32514c);
+        
+    
+            poly_line_f1b1e7c563cad56dc4705ba392442602.bindTooltip(
+                `<div>
+                     UCS: 2762 m, 28 arcos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fadef940b81e6e2999c016e9ef17407d = L.marker(
+                [19.4478384, -99.1366977],
+                {
+}
+            ).addTo(map_acb95189dd916a81c4b85caecf32514c);
+        
+    
+            var icon_4d46266f3ff3711ba0230755d6ddc0ff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_fadef940b81e6e2999c016e9ef17407d.bindTooltip(
+                `<div>
+                     Origen
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_fadef940b81e6e2999c016e9ef17407d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_fadef940b81e6e2999c016e9ef17407d.setIcon(icon_4d46266f3ff3711ba0230755d6ddc0ff);
+            
+    
+            var marker_e98702348d8691562050778f1c0e904e = L.marker(
+                [19.4342156, -99.1268447],
+                {
+}
+            ).addTo(map_acb95189dd916a81c4b85caecf32514c);
+        
+    
+            var icon_1d4540ec202b157e9a724760fb7b0124 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_e98702348d8691562050778f1c0e904e.bindTooltip(
+                `<div>
+                     Destino
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e98702348d8691562050778f1c0e904e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e98702348d8691562050778f1c0e904e.setIcon(icon_1d4540ec202b157e9a724760fb7b0124);
+            
+</script>
+</html>
